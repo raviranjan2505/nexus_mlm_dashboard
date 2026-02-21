@@ -1,0 +1,497 @@
+/* ================================
+   PROFILE FORM (LIGHT & DARK MODE)
+   ================================ */
+
+.profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+    margin-top: 20px;
+}
+
+/* Each field */
+.profile-form .form-row {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+.profile-form label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-family: var(--poppins);
+}
+
+/* Inputs & Select */
+.profile-form input,
+.profile-form select {
+    height: 42px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-family: var(--poppins);
+    color: var(--dark);
+    background: var(--light);
+    border: 1px solid var(--grey);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* File input */
+.profile-form input[type="file"] {
+    padding: 8px;
+    cursor: pointer;
+    background: var(--light);
+}
+
+/* Placeholder color */
+.profile-form input::placeholder {
+    color: var(--dark-grey);
+}
+
+/* Focus state */
+.profile-form input:focus,
+.profile-form select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px var(--light-blue);
+}
+
+/* ================================
+   MOBILE NUMBER WITH COUNTRY CODE
+   ================================ */
+
+.mobile-input {
+    display: flex;
+    gap: 10px;
+}
+
+.mobile-input select {
+    width: 120px;
+}
+
+/* ================================
+   BUTTON
+   ================================ */
+
+.profile-form .form-row:last-child {
+    grid-column: span 2;
+    margin-top: 10px;
+}
+
+.profile-form button {
+    width: fit-content;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--poppins);
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: var(--blue);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.3s ease;
+}
+
+.profile-form button:hover {
+    background: #2f7bd6;
+}
+
+/* ================================
+   SECTION HEAD
+   ================================ */
+
+.table-data .head h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    font-family: var(--poppins);
+}
+
+.table-data .order {
+    padding-bottom: 20px;
+}
+
+
+
+/* ===============================
+   VIEW PROFILE
+   =============================== */
+
+.view-profile {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Profile Card */
+.profile-card {
+    background: var(--light);
+    border: 1px solid var(--grey);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.profile-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid var(--light-blue);
+}
+
+.profile-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.profile-card p {
+    font-size: 13px;
+    color: var(--dark-grey);
+}
+
+/* Details Section */
+.profile-details {
+    background: var(--light);
+    border: 1px solid var(--grey);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 20px 0 10px;
+}
+
+/* Rows */
+.view-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--grey);
+}
+
+.view-row span:first-child {
+    font-size: 13px;
+    color: var(--dark-grey);
+}
+
+.view-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+/* ===============================
+   ID CARD PAGE
+   =============================== */
+.id-card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+.id-card {
+    width: 260px;
+    height: 420px;
+    border-radius: 16px;
+    background: var(--light);
+    border: 2px solid var(--grey);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.id-card .date-info ol {
+    list-style-type: decimal;
+    list-style-position: inside;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.id-card .date-info ol li {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    color: var(--dark);
+}
+
+/* Heading spacing */
+.id-card .date-info h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--dark);
+}
+
+/* HEADER */
+.id-card .card-header {
+    background: linear-gradient(135deg, #0b3c5d, #1c658c);
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.id-card.back .card-header {
+    flex-direction: column;
+    text-align: center;
+}
+
+.card-header h4 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-header p {
+    font-size: 11px;
+}
+
+/* LOGO CIRCLE */
+.logo span {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid orange;
+}
+
+/* FRONT BODY */
+.card-body {
+    text-align: center;
+    padding: 16px;
+}
+
+.card-body .profile-img img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid orange;
+    margin-bottom: 10px;
+}
+
+.card-body h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.designation {
+    font-size: 12px;
+    color: var(--dark-grey);
+    margin-bottom: 10px;
+}
+
+/* INFO */
+.card-info p {
+    font-size: 12px;
+    text-align: left;
+    margin: 4px 0;
+}
+
+/* BARCODE */
+.barcode {
+    height: 40px;
+    background: repeating-linear-gradient(
+        90deg,
+        #000,
+        #000 2px,
+        #fff 2px,
+        #fff 4px
+    );
+    margin: 12px 16px;
+}
+
+/* BACK CONTENT */
+.card-content {
+    padding: 16px;
+    font-size: 12px;
+    color: var(--dark);
+}
+
+.card-content p {
+    margin-bottom: 12px;
+}
+
+.date-info p {
+    font-size: 12px;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.signature span {
+    font-size: 11px;
+    color: var(--dark-grey);
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 768px) {
+    .id-card-wrapper {
+        justify-content: center;
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .view-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .view-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .profile-card img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* ================================
+   RESPONSIVE (MOBILE)
+   ================================ */
+
+@media (max-width: 768px) {
+    .profile-form {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-form .form-row:last-child {
+        grid-column: span 1;
+    }
+
+    .profile-form button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .mobile-input {
+        flex-direction: column;
+    }
+
+    .mobile-input select {
+        width: 100%;
+    }
+}
+
+
+/* ===========================
+   WELCOME LETTER DESIGN
+   =========================== */
+
+.welcome-letter-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.welcome-letter {
+    background: #fff;
+    width: 850px;
+    padding: 40px;
+    border: 1px solid #ccc;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    font-family: "Times New Roman", serif;
+}
+
+/* Header */
+.wl-header {
+    text-align: center;
+}
+
+.wl-logo {
+    width: 90px;
+    margin-bottom: 10px;
+}
+
+.wl-header h2 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Body text */
+.wl-body p {
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+/* User Info */
+.wl-user-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* Signature */
+.wl-sign {
+    text-align: right;
+}
+
+/* Footer */
+.wl-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* ============================
+   A4 PRINT STYLE
+   ============================ */
+
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .print-area {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 25mm;
+        margin: auto;
+        background: white;
+        box-sizing: border-box;
+        font-family: "Times New Roman", serif;
+    }
+
+    .wl-header h2 {
+        font-size: 22px;
+    }
+
+    .wl-body p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .wl-footer {
+        position: fixed;
+        bottom: 30px;
+        width: 100%;
+        text-align: center;
+    }
+}

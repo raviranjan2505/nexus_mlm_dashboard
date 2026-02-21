@@ -1,0 +1,209 @@
+
+.plp-hero {
+    height: 280px;
+    background: url('https://images.unsplash.com/photo-1520975922203-b8b6b67f5a88?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.plp-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,.65), rgba(0,0,0,.35));
+}
+
+.plp-hero h1 {
+    position: relative;
+    color: #fff;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Layout */
+.plp-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    border: 1px solid var(--border-light);
+    padding: 20px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+}
+
+body.dark .sidebar {
+    background: var(--card-dark);
+    border-color: var(--border-dark);
+}
+
+.sidebar h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.sidebar ul {
+    padding: 0;
+    margin: 0 0 20px;
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 8px 0;
+    color: var(--muted-light);
+    cursor: pointer;
+    transition: color .2s, transform .2s;
+}
+
+.sidebar li:hover {
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+body.dark .sidebar li {
+    color: var(--muted-dark);
+}
+
+.filter-group {
+    margin-bottom: 20px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 15px;
+}
+
+body.dark .filter-group {
+    border-color: var(--border-dark);
+}
+
+/* Products */
+.products-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: var(--gold);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: var(--card-light);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+body.dark .product-card {
+    background: var(--card-dark);
+    border-color: var(--border-dark);
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+}
+
+/* Image Zoom */
+.product-card img {
+    width: 100%;
+    display: block;
+    transition: transform .4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.price {
+    font-weight: 600;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    margin-right: 6px;
+}
+
+/* Colors */
+.colors {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+}
+
+.color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+}
+
+.view-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #000;
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+}
+
+.view-btn:hover {
+    background: #000;
+    transform: translateY(-2px);
+}
+
+body.dark .view-btn {
+    background: var(--dark);
+    color: #000;
+}
+
+
+/* Responsive */
+@media (max-width: 900px) {
+    .plp-container {
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plp-hero h1 {
+        font-size: 24px;
+    }
+}

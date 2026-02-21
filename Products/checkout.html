@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link rel="stylesheet" href="../Home/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="../Contact-Us/contact.css" />
+
+<style>
+/* ================= CHECKOUT WRAPPER ================= */
+
+.checkout-container{
+  max-width:1200px;
+  margin:40px auto;
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  padding:0 15px;
+}
+
+/* ================= LEFT SECTION ================= */
+
+.checkout-left{
+  flex:2;
+  background:var(--card-bg);
+  padding:25px;
+  border-radius:14px;
+  border:1px solid var(--border-color);
+}
+
+/* ================= STEP HEADER ================= */
+
+.checkout-step-title{
+  background:var(--dark);
+  color:var(--white);
+  padding:14px 18px;
+  margin-top:15px;
+  cursor:pointer;
+  border-radius:10px;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.checkout-step-title:hover{
+  background:var(--gold);
+  color:var(--dark);
+}
+
+/* ================= STEP CONTENT ================= */
+
+.checkout-step-content{
+  padding:20px;
+  border:1px solid var(--border-color);
+  border-radius:10px;
+  margin-top:10px;
+  display:none;
+  background:var(--light-bg);
+}
+
+.checkout-step-content.active{
+  display:block;
+}
+
+/* ================= FORM ================= */
+
+.checkout-left input,
+.checkout-left select{
+  width:100%;
+  padding:10px 12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+  background:var(--card-bg);
+  color:var(--text-color);
+  font-size:14px;
+}
+
+.checkout-left input:focus,
+.checkout-left select:focus{
+  outline:none;
+  border-color:var(--gold);
+}
+
+/* ================= BUTTONS ================= */
+
+.checkout-btn{
+  padding:10px 22px;
+  border:none;
+  border-radius:30px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+  margin-top:12px;
+}
+
+.checkout-primary{
+  background:var(--orange);
+  color:var(--white);
+}
+
+.checkout-primary:hover{
+  background:var(--gold);
+  color:var(--dark);
+}
+
+.checkout-cancel{
+  background:var(--red);
+  color:var(--white);
+  margin-left:10px;
+}
+
+.checkout-cancel:hover{
+  opacity:0.85;
+}
+
+/* ================= RIGHT SUMMARY ================= */
+
+.checkout-right{
+  flex:1;
+  background:var(--card-bg);
+  padding:25px;
+  border-radius:14px;
+  border:1px solid var(--border-color);
+  height:fit-content;
+}
+
+.checkout-summary-title{
+  font-weight:700;
+  margin-bottom:18px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--gold);
+  font-size:16px;
+}
+
+.checkout-summary p{
+  display:flex;
+  justify-content:space-between;
+  margin:12px 0;
+  font-size:14px;
+  color:var(--text-color);
+}
+
+.checkout-summary .total{
+  font-weight:700;
+  font-size:16px;
+  border-top:1px solid var(--border-color);
+  padding-top:12px;
+  margin-top:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+  .checkout-container{
+    flex-direction:column;
+  }
+
+  .checkout-left,
+  .checkout-right{
+    width:100%;
+  }
+
+  .checkout-step-title{
+    font-size:14px;
+  }
+
+  .checkout-summary-title{
+    font-size:15px;
+  }
+}
+
+</style>
+</head>
+<body class="dark">
+    <div class="theme-toggle">
+        <button id="themeBtn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+
+      <!-- Header -->
+    <header class="header">
+        <nav class="navbar container">
+            <!-- Logo -->
+            <div class="logo">
+                <h2> TIMZEE</h2>
+            </div>
+
+            <!-- Mega Menu -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="../Home/index.html" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                </li>
+
+                <li class="nav-item mega-menu">
+                    <a href="#" class="nav-link"><i class="fas fa-th-large"></i> Collections</a>
+                    <div class="mega-content">
+                        <div class="mega-row">
+                            <div class="mega-col">
+                                <h4>Analog Watches</h4>
+                                <ul class="mega-list">
+                                    <li><a href="#"><i class="fas fa-check"></i> BigOwl</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Tipan</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Masima</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Invicta</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Citizen</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Automatic Watches</h4>
+                                <ul class="mega-list">
+                                    <li><a href="#"><i class="fas fa-check"></i> Forshing</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Game Time</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Overt</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Hiles</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Selko</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Dress Watches</h4>
+                                <ul class="mega-list">
+                                    <li><a href="#"><i class="fas fa-check"></i> Vestal</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Round Dial</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Hadley</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Roma</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Arnitron</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Mechanical Watches</h4>
+                                <ul class="mega-list">
+                                    <li><a href="#"><i class="fas fa-check"></i> Gold Dial</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Faomis</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Classic</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Traditional</a></li>
+                                    <li><a href="#"><i class="fas fa-check"></i> Modern</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link"><i class="fas fa-tags"></i> Offers</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="../About-Us/about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="../Contact-Us/contact.html" class="nav-link"><i class="fas fa-phone"></i> Contact</a>
+                </li>
+            </ul>
+
+            <!-- Nav Icons -->
+            <div class="nav-icons">
+                <button class="nav-icon" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="#" class="nav-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="#" class="nav-icon cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay">
+        <div class="search-container">
+            <input type="text" placeholder="Search watches, brands, collections..." class="search-input">
+            <button class="search-close"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+<div class="checkout-container">
+
+
+<!-- LEFT -->
+<div class="checkout-left">
+
+  <!-- STEP 1 -->
+  <div class="checkout-step-title" onclick="toggleStep(1)">1. Login</div>
+  <div class="checkout-step-content active" id="step1">
+    <p>Please provide your UserName or Password</p>
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button class="primary-btn" onclick="nextStep(2)">Continue</button>
+    <button class="cancel-btn">Cancel</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="checkout-step-title" onclick="toggleStep(2)">2. Delivery Address</div>
+  <div class="checkout-step-content" id="step2">
+    <h3>Billing Details</h3>
+    <input type="text" placeholder="Name">
+    <input type="text" placeholder="Mobile">
+    <input type="email" placeholder="Email">
+    <input type="text" placeholder="State">
+    <input type="text" placeholder="District">
+    <input type="text" placeholder="City">
+    <input type="text" placeholder="Pincode">
+    <input type="text" placeholder="Address">
+    <button class="primary-btn" onclick="nextStep(3)">Save and Continue</button>
+    <button class="cancel-btn">Cancel</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="checkout-step-title
+  " onclick="toggleStep(3)">3. Payment Detail</div>
+  <div class="checkout-step-content" id="step3">
+    <select>
+      <option>Select Payment Mode</option>
+      <option>UPI</option>
+      <option>Net Banking</option>
+      <option>Credit Card</option>
+      <option>Cash On Delivery</option>
+    </select>
+    <input type="date">
+    <button class="checkout-btn checkout-primary">Submit</button>
+    <button class="checkout-btn checkout-cancel">Cancel</button>
+  </div>
+
+</div>
+
+<!-- RIGHT SUMMARY -->
+<div class="checkout-right">
+  <div class="checkout-summary-title">
+    SUMMARY (YOUR PRODUCT ORDER DETAILS)
+  </div>
+
+  <div class="checkout-summary">
+    <p><span>Quantity:</span><span>2</span></p>
+    <p><span>Price:</span><span>Rs. 850.00</span></p>
+    <p><span>Delivery Charges:</span><span>+ Rs. 0</span></p>
+    <p class="total"><span>You Pay:</span><span>Rs. 850.00</span></p>
+  </div>
+</div>
+
+</div>
+
+
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-clock"></i> TIMZEE</h3>
+                    <p>Premium Watches for Every Occasion</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Men's Watches</a></li>
+                        <li><a href="#">Women's Watches</a></li>
+                        <li><a href="#">Smart Watches</a></li>
+                        <li><a href="#">Limited Editions</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 TIMZEE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+function toggleStep(step){
+  document.querySelectorAll(".checkout-step-content").forEach(el=>{
+    el.classList.remove("active");
+  });
+  document.getElementById("step"+step).classList.add("active");
+}
+
+function nextStep(step){
+  toggleStep(step);
+}
+</script>
+  <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="../Home/base.js"></script>
+    
+</body>
+</html>

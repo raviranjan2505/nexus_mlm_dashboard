@@ -1,0 +1,326 @@
+.binary-tree-container{
+    width:100%;
+    overflow:auto;
+    padding:20px;
+}
+
+.tree-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.legend span{
+    display:inline-block;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    margin:0 5px 0 15px;
+}
+
+.legend .red{background:red;}
+.legend .green{background:#22c55e;}
+.legend .gray{background:#9ca3af;}
+
+.search-box{
+    display:flex;
+}
+
+.search-box input{
+    padding:6px 10px;
+    border:1px solid #ccc;
+    border-radius:4px 0 0 4px;
+}
+
+.search-box button{
+    background:#22c55e;
+    color:#fff;
+    border:none;
+    padding:6px 12px;
+    border-radius:0 4px 4px 0;
+}
+
+/* Tree structure */
+
+.tree ul{
+    padding-top:20px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+}
+
+.tree li{
+    list-style:none;
+    text-align:center;
+    position:relative;
+    padding:20px 5px 0 5px;
+    
+}
+
+.tree li::before,
+.tree li::after{
+    content:'';
+    position:absolute;
+    top:0;
+    width:50%;
+    height:20px;
+    border-top:2px solid red;
+}
+
+.tree li::before{
+    right:50%;
+}
+
+.tree li::after{
+    left:50%;
+}
+
+.tree li:only-child::before,
+.tree li:only-child::after{
+    display:none;
+}
+
+.tree li:first-child::before{border:none;}
+.tree li:last-child::after{border:none;}
+
+.tree ul ul::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:50%;
+    border-left:2px solid red;
+    width:0;
+    height:20px;
+}
+
+/* Node */
+
+.node{
+    display:inline-block;
+    background:#fff;
+    border:1px solid #ddd;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    width:120px;
+}
+
+.node img{
+    width:50px;
+}
+
+.node p{
+    font-size:12px;
+    margin-top:5px;
+}
+
+.node.red{border-top:5px solid red;}
+.node.green{border-top:5px solid #22c55e;}
+.node.gray{border-top:5px solid #9ca3af;}
+
+
+.mlm-tree-container {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.tree-search-box {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tree-search-box input {
+    width: 80%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+.tree-search-box button {
+    padding: 8px 15px;
+    background: #4a6bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Tree List Structure */
+.tree-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tree-list ul {
+    display: none;
+    margin-left: 30px;
+    padding-left: 15px;
+    border-left: 2px dashed #e0e0e0;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Tree Items */
+.tree-list > li {
+    margin-bottom: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.tree-list li {
+    position: relative;
+    margin: 10px 0;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.tree-list li:hover {
+    background: rgba(74, 107, 255, 0.05);
+}
+
+/* Toggle Button */
+.tree-list .toggle {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background: #4a6bff;
+    color: #fff;
+    text-align: center;
+    line-height: 22px;
+    border-radius: 50%;
+    margin-right: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    vertical-align: middle;
+    transition: background 0.3s;
+}
+
+.tree-list .toggle:hover {
+    background: #3a5bef;
+}
+
+/* User Name */
+.user-name {
+    font-weight: 500;
+    color: #333;
+    vertical-align: middle;
+}
+
+/* User Status */
+.user-status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 10px;
+    background: #f0f0f0;
+}
+
+.confirmed .user-status {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.not-confirmed .user-status {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Status colors */
+.tree-list .confirmed {
+    color: #16a34a;
+}
+
+.tree-list .not-confirmed {
+    color: #dc2626;
+}
+
+/* Last child adjustment */
+.tree-list ul li:last-child {
+    margin-bottom: 0;
+}
+
+/* Connector lines for visual hierarchy */
+.tree-list ul li::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: -15px;
+    width: 15px;
+    height: 2px;
+    background: #e0e0e0;
+}
+
+/* Remove connectors for root items */
+.tree-list > li::before {
+    display: none;
+}
+
+/* Head styling */
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eaeaea;
+}
+
+.head h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.head i {
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 5px;
+    transition: all 0.3s;
+    color: #666;
+}
+
+.head i:hover {
+    background: rgba(74, 107, 255, 0.1);
+    color: #4a6bff;
+}
+
+/* Expand/Collapse All buttons */
+.tree-controls {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.tree-controls button {
+    padding: 6px 12px;
+    margin-left: 5px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.tree-controls button:hover {
+    background: #e0e0e0;
+}
+
+/* Search highlight */
+.search-highlight {
+    background-color: yellow;
+    padding: 2px;
+    border-radius: 3px;
+}
